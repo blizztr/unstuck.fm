@@ -150,11 +150,7 @@ unstuck.fm/
 └── requirements.txt
 ```
 
-`backend/` contains only the files needed to run the Flask app — this is what
-gets deployed. `data/features/` and `data/peaks/` each contain one
-subfolder/file per track (207 of each). `scripts/` contains the pipeline used
-to add new tracks, the evaluation tools used to produce the results in
-`data/eval_outputs/`, and earlier prototype-stage files kept for reference.
+`data/features/` and `data/peaks/` each contain one subfolder/file per track (207 of each).
 
 ## Running Locally
 
@@ -177,7 +173,7 @@ cd ..
 
 ### Run
 
-Use two terminals — one for the Flask backend, one for the React frontend.
+Run the backend and frontend in separate terminals.
 
 **Terminal 1 — backend** (from the project root):
 ```bash
@@ -239,7 +235,7 @@ with the committed `dataset.json`, feature files, and peaks files.
 
 ## License
 
-The code in this repository is licensed under the MIT License — see [LICENSE](LICENSE).
+The code in this repository is licensed under the MIT License. See [LICENSE](LICENSE).
 
 The music dataset consists of tracks sourced from Jamendo and the Internet
 Archive, each under their own Creative Commons license. Original licensing
