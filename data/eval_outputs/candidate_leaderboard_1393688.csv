@@ -1,0 +1,11 @@
+track_id,title,artist,genre,metadata_score,timbre_score,rhythm_score,energy_score,weight_metadata,weight_timbre,weight_rhythm,weight_energy,contrib_metadata,contrib_timbre,contrib_rhythm,contrib_energy,hybrid_score_raw,hybrid_score_final,recency_note
+ia_siro768frail-numerichandcraftlp_02-frail-honey,Honey,Frail,ambient,0.090909,0.772581,0.531789,0.944996,0.15,0.55,0.2,0.1,0.013636,0.42492,0.106358,0.0945,0.639413,0.639413,
+689403,Le chant du Silence,Laurent Danis,ambient,0.125,0.612529,0.944391,0.008115,0.15,0.55,0.2,0.1,0.01875,0.336891,0.188878,0.000811,0.545331,0.545331,
+ia_emvelope_nine_receiver_emvelope_nine_receiver_01_call_her,call her,emvelope nine,ambient,0.2,0.633036,0.796684,0.005119,0.15,0.55,0.2,0.1,0.03,0.34817,0.159337,0.000512,0.538019,0.538019,
+ia_siro463sistersoleil-hauntedep_02-sistersoleil-illumtangendoproducedbytrentreznor,Illum Trangendo (Produced by Trent Reznor),Sister Soleil,ambient,0.1,0.529639,0.714767,0.875032,0.15,0.55,0.2,0.1,0.015,0.291302,0.142953,0.087503,0.536758,0.536758,
+2289734,Glitch,DJ Levka,ambient,0.25,0.793188,0.294426,0.010071,0.15,0.55,0.2,0.1,0.0375,0.436253,0.058885,0.001007,0.533646,0.533646,
+2282008,Hypersonic (Ambient Version),NDNL,ambient,0.090909,0.652893,0.738737,0.011125,0.15,0.55,0.2,0.1,0.013636,0.359091,0.147747,0.001113,0.521588,0.521588,
+ia_mh02_mogwai_hoert_ambient_mh02_mogwai_hoert_ambient_-_08_recue_-_between_stations,Between Stations,Recue,ambient,0.111111,0.516259,0.88278,0.412986,0.15,0.55,0.2,0.1,0.016667,0.283942,0.176556,0.041299,0.518463,0.518463,
+ia_emvelope_nine_receiver_emvelope_nine_receiver_05_nuuk,nuuk,emvelope nine,ambient,0.2,0.633451,0.645629,0.005719,0.15,0.55,0.2,0.1,0.03,0.348398,0.129126,0.000572,0.508096,0.508096,
+ia_emvelope_nine_receiver_emvelope_nine_receiver_02_channel_owls,channel owls,emvelope nine,ambient,0.2,0.577631,0.767805,0.013969,0.15,0.55,0.2,0.1,0.03,0.317697,0.153561,0.001397,0.502655,0.502655,
+ia_mh02_mogwai_hoert_ambient_mh02_mogwai_hoert_ambient_-_06_omas_fgt_-_rch,Rch,Omas FGT feat. Patrice Valota,ambient,0.111111,0.639738,0.60119,0.019153,0.15,0.55,0.2,0.1,0.016667,0.351856,0.120238,0.001915,0.490676,0.490676,

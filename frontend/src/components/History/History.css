@@ -1,0 +1,210 @@
+/* -------------------------------------------
+   HISTORY PAGE
+-------------------------------------------- */
+.history-page {
+  width: 100%;
+  max-width: 1100px;
+  height: calc(100vh - 150px);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  color: #fdfdfd;
+  font-family: "Inter", sans-serif;
+  padding: 10px 20px 20px 20px;
+  overflow: hidden;
+}
+
+.history-page-title {
+  font-family: "Inter", sans-serif;
+  font-size: 18px;
+  font-weight: 700;
+  color: #fdfdfd;
+  text-align: center;
+  margin-bottom: 36px;
+  transform: translateX(calc(var(--sidebar-width) / -2));
+}
+
+.history-content {
+  display: flex;
+  flex-direction: column;
+  gap: 34px;
+  width: 100%;
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding-right: 10px;
+}
+
+/* -------------------------------------------
+   SECTIONS
+-------------------------------------------- */
+.history-current-section,
+.history-list-section {
+  width: 100%;
+}
+
+.history-section-title {
+  font-family: "Inter", sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  color: #fdfdfd;
+  margin-bottom: 18px;
+}
+
+.history-empty-text {
+  font-size: 14px;
+  color: #fdfdfd;
+  opacity: 0.8;
+}
+
+/* -------------------------------------------
+   CURRENT TRACK CARD
+-------------------------------------------- */
+.history-card-current {
+  max-width: 420px;
+}
+
+/* -------------------------------------------
+   HISTORY LIST
+-------------------------------------------- */
+.history-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+  max-width: 720px;
+}
+
+/* -------------------------------------------
+   CARD
+-------------------------------------------- */
+.history-card {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 16px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 16px;
+  cursor: pointer;
+  text-align: left;
+  color: #fdfdfd;
+  font-family: "Inter", sans-serif;
+  transition: background-color 0.2s ease, border-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.history-card:hover {
+  background: rgba(255, 255, 255, 0.07);
+  border-color: rgba(255, 255, 255, 0.14);
+  transform: translateY(-1px);
+}
+
+/* -------------------------------------------
+   ARTWORK
+-------------------------------------------- */
+.history-card-art {
+  width: 64px;
+  height: 64px;
+  flex: 0 0 64px;
+  border-radius: 12px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.history-card-image,
+.history-card-image-fallback {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+
+.history-card-image-fallback {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+/* -------------------------------------------
+   TEXT
+-------------------------------------------- */
+.history-card-text {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.history-card-title {
+  font-family: "Inter", sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  color: #fdfdfd;
+  margin: 0;
+}
+
+.history-card-artist {
+  font-family: "Inter", sans-serif;
+  font-size: 13px;
+  font-weight: 400;
+  color: #fdfdfd;
+  opacity: 0.85;
+  margin: 0;
+}
+
+/* -------------------------------------------
+   HISTORY SCROLLBAR
+-------------------------------------------- */
+.history-content::-webkit-scrollbar {
+  width: 10px;
+}
+
+.history-content::-webkit-scrollbar-track {
+  background: #3a3a3a;
+  border-radius: 999px;
+}
+
+.history-content::-webkit-scrollbar-thumb {
+  background: #5b4a7a;
+  border-radius: 999px;
+  border: 2px solid #3a3a3a;
+}
+
+.history-content::-webkit-scrollbar-thumb:hover {
+  background: #6c5890;
+}
+
+.history-content {
+  scrollbar-width: thin;
+  scrollbar-color: rgb(24, 21, 70) #3a3a3a;
+}
+
+/* -------------------------------------------
+   RESPONSIVE ADJUSTMENTS
+-------------------------------------------- */
+@media (max-width: 1100px) {
+  .history-page {
+    padding: 10px 10px 20px 10px;
+  }
+
+   .history-page-title {
+    transform: none;
+   }
+
+  .history-card {
+    padding: 12px 14px;
+  }
+
+  .history-card-art {
+    width: 56px;
+    height: 56px;
+    flex-basis: 56px;
+  }
+}
+
+@media (max-width: 768px) {
+  /* Account for bottom nav bar so content doesn't hide behind it */
+  .history-page {
+    height: calc(100vh - 80px);
+  }
+}

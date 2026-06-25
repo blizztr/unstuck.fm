@@ -1,0 +1,262 @@
+/* -------------------------------------------
+   CONTROLS PAGE
+-------------------------------------------- */
+.controls-page {
+  width: 100%;
+  max-width: 1100px;
+  min-height: 680px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  color: #fdfdfd;
+  font-family: "Inter", sans-serif;
+  padding: 10px 20px 20px 20px;
+}
+
+.controls-page-title {
+  font-family: "Inter", sans-serif;
+  font-size: 18px;
+  font-weight: 700;
+  color: #fdfdfd;
+  text-align: center;
+  margin-bottom: 40px;
+  transform: translateX(calc(var(--sidebar-width) / -2));
+}
+
+/* -------------------------------------------
+   MAIN TWO-COLUMN LAYOUT
+-------------------------------------------- */
+.controls-layout {
+  display: grid;
+  grid-template-columns: 1fr 360px;
+  gap: 70px;
+  align-items: start;
+  width: 100%;
+}
+
+/* -------------------------------------------
+   LEFT / MIDDLE PRESET COLUMN
+-------------------------------------------- */
+.controls-presets-column {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: 100%;
+  max-width: 500px;
+}
+
+.controls-presets-column .controls-section-title {
+  padding-left: 28px;
+}
+
+.controls-section-title {
+  font-family: "Inter", sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  color: #fdfdfd;
+  margin-bottom: 24px;
+  text-align: left;
+}
+
+.controls-presets-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 34px 34px;
+  justify-items: center;
+  align-items: start;
+  width: 100%;
+  max-width: 500px;
+}
+
+/* -------------------------------------------
+   PRESET BUTTONS
+-------------------------------------------- */
+.preset-btn {
+  background: transparent;
+  border: none;
+  color: #fdfdfd;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+  font-family: "Inter", sans-serif;
+}
+
+.preset-outer {
+  width: 26px;
+  height: 26px;
+  border: 4px solid #f1f1f1;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.preset-inner {
+  width: 10px;
+  height: 10px;
+  background: #f1f1f1;
+  border-radius: 50%;
+}
+
+.preset-label {
+  font-family: "Inter", sans-serif;
+  font-size: 12px;
+  font-weight: 400;
+  color: #fdfdfd;
+  text-align: center;
+  line-height: 1.3;
+  max-width: 90px;
+}
+
+.preset-btn.active .preset-label {
+  font-weight: 600;
+}
+
+/* -------------------------------------------
+   RIGHT CONTROLS COLUMN
+-------------------------------------------- */
+.controls-right-column {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  width: 100%;
+}
+
+.controls-group {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.controls-right-column .controls-group:first-child {
+  align-items: center;
+}
+
+.controls-right-column .controls-group:first-child .controls-section-title {
+  text-align: center;
+}
+
+.controls-right-column .controls-group:first-child .surprise-toggle {
+  align-items: center;
+}
+
+.controls-slider-block {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.controls-sub-label {
+  font-family: "Inter", sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  color: #fdfdfd;
+}
+
+/* -------------------------------------------
+   SLIDERS
+-------------------------------------------- */
+.similarity-slider {
+  width: 100%;
+  appearance: none;
+  -webkit-appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+.similarity-slider::-webkit-slider-runnable-track {
+  height: 4px;
+  background: #e7dafb;
+  border-radius: 999px;
+}
+
+.similarity-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  margin-top: -6px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: none;
+}
+
+.similarity-slider::-moz-range-track {
+  height: 4px;
+  background: #e7dafb;
+  border-radius: 999px;
+}
+
+.similarity-slider::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: none;
+}
+
+/* -------------------------------------------
+   SURPRISE TOGGLE
+-------------------------------------------- */
+.surprise-toggle {
+  align-items: flex-start;
+}
+
+.surprise-toggle .preset-label {
+  max-width: none;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* -------------------------------------------
+   RESPONSIVE SAFETY
+-------------------------------------------- */
+@media (max-width: 1100px) {
+  .controls-layout {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .controls-page-title {
+    transform: none;
+  }
+
+  .controls-right-column {
+    max-width: 500px;
+    margin: 0 auto;
+  }
+
+  .controls-presets-grid {
+    gap: 26px 22px;
+  }
+
+
+@media (max-width: 768px) {
+  .controls-page {
+    padding: 10px 12px 20px 12px;
+  }
+
+  .controls-page-title {
+    font-size: 16px;
+    margin-bottom: 28px;
+  }
+
+  .controls-presets-grid {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px 14px;
+  }
+
+  .preset-label {
+    font-size: 11px;
+  }
+
+  .controls-sub-label {
+    font-size: 12px;
+  }
+}
+
+
+}

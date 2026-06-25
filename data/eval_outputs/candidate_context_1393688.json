@@ -1,0 +1,21 @@
+{
+  "current_track_id": "1393688",
+  "current_title": "Dark Room Full of Lonely People",
+  "current_artist": "Dutilleul",
+  "current_genre": "ambient",
+  "baseline_genre": "ambient",
+  "target_genre": "ambient",
+  "did_stay": true,
+  "closeness_score": null,
+  "genre_control": 35.0,
+  "weights": {
+    "metadata": 15.0,
+    "timbre": 55.0,
+    "rhythm": 20.0,
+    "energy": 10.0
+  },
+  "recent_ids": [
+    "ia_kahvi033_kahvi033_crud_polyfoniatulijavei"
+  ],
+  "seed": 7
+}

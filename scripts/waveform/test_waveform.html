@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Unstuck.fm — Waveform Test v3</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { background: #313131; color: #fdfdfd; font-family: system-ui, sans-serif; padding: 40px 24px; }
+    h1 { font-size: 18px; font-weight: 600; margin-bottom: 6px; }
+    .subtitle { font-size: 13px; color: rgba(253,253,253,0.5); margin-bottom: 32px; }
+    .section { margin-bottom: 40px; }
+    .section-title { font-size: 11px; font-weight: 600; color: #b79ce9; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 14px; }
+    .waveform-wrap { width: 100%; max-width: 560px; height: 120px; filter: drop-shadow(0 0 8px rgba(255,255,255,0.12)); }
+    svg.waveform { width: 100%; height: 100%; overflow: visible; }
+    .controls { display: flex; align-items: center; gap: 16px; margin-top: 20px; flex-wrap: wrap; }
+    button { background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.2); color: #fdfdfd; padding: 8px 18px; border-radius: 8px; font-size: 13px; cursor: pointer; transition: background 0.2s; }
+    button:hover { background: rgba(255,255,255,0.14); }
+    .time-display { font-size: 12px; color: rgba(253,253,253,0.6); font-variant-numeric: tabular-nums; }
+    .style-btns { display: flex; gap: 8px; margin-bottom: 14px; flex-wrap: wrap; }
+    .style-btn { font-size: 11px; padding: 5px 12px; }
+    .style-btn.active { background: rgba(183,156,233,0.2); border-color: #b79ce9; color: #b79ce9; }
+    .contour-controls { display: none; margin-top: 14px; padding: 14px; border: 1px solid rgba(183,156,233,0.2); border-radius: 10px; max-width: 560px; }
+    .contour-controls.visible { display: block; }
+    .slider-row { display: grid; grid-template-columns: 130px 1fr 40px; align-items: center; gap: 10px; margin-bottom: 10px; font-size: 12px; color: rgba(253,253,253,0.7); }
+    .slider-row input[type=range] { width: 100%; accent-color: #b79ce9; }
+    .slider-val { text-align: right; color: #b79ce9; font-size: 12px; }
+    .load-section { margin-bottom: 32px; padding: 16px; border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; max-width: 560px; }
+    .load-section input { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.15); color: #fdfdfd; padding: 8px 12px; border-radius: 6px; font-size: 13px; width: 100%; margin-bottom: 10px; }
+    .error { color: #ffd2d2; font-size: 12px; margin-top: 8px; }
+    .info { font-size: 12px; color: rgba(253,253,253,0.5); margin-top: 12px; line-height: 1.7; }
+    .info span { color: rgba(253,253,253,0.8); }
+  </style>
+</head>
+<body>
+
+  <h1>Unstuck.fm — Waveform Test v3</h1>
+  <p class="subtitle">Raw oscillating waveform — organic asymmetric contours</p>
+
+  <div class="load-section">
+    <div class="section-title">Load waveform JSON</div>
+    <input type="text" id="peaks-url" placeholder="http://192.168.68.108:5000/api/peaks/1393688" />
+    <button onclick="loadFromUrl()">Load from Flask</button>
+    &nbsp;
+    <button onclick="document.getElementById('file-input').click()">Load local file</button>
+    <input type="file" id="file-input" accept=".json" style="display:none" onchange="loadFromFile(event)" />
+    <div id="load-error" class="error"></div>
+
+    <div style="margin-top:14px;">
+      <div class="section-title" style="margin-bottom:8px">Quick load</div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;">
+        <button onclick="quickLoad('1393688')" style="font-size:11px;padding:5px 10px;">ambient — 1393688</button>
+        <button onclick="quickLoad('1198383')" style="font-size:11px;padding:5px 10px;">rock — I'm Growing Fangs</button>
+        <button onclick="quickLoad('1286581')" style="font-size:11px;padding:5px 10px;">folk — Come On Come On</button>
+        <button onclick="quickLoad('ia_mnf038_mala--gloom_01_mala_-_bless')" style="font-size:11px;padding:5px 10px;">house — Bless</button>
+        <button onclick="quickLoad('ia_comesanewtimeaftercrash_711_02cantsleep')" style="font-size:11px;padding:5px 10px;">drum & bass — Can't Sleep</button>
+        <button onclick="quickLoad('ia_kreislauf067_03_kreislauf067')" style="font-size:11px;padding:5px 10px;">techno — Feeling Obsolete</button>
+        <button onclick="quickLoad('ia_3x13_-_a_summer_spent_inside_3x.13_-_a_summer_spent_inside_-_cd1_15_-_dots_in_a_sandstorm')" style="font-size:11px;padding:5px 10px;">electronic — dots in a sandstorm</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Visual style</div>
+    <div class="style-btns">
+      <button class="style-btn active" onclick="setStyle('raw', this)">Raw waveform</button>
+      <button class="style-btn" onclick="setStyle('contour', this)">Contour</button>
+      <button class="style-btn" onclick="setStyle('bars', this)">Bars (amplitude)</button>
+    </div>
+
+    <div class="waveform-wrap">
+      <svg class="waveform" id="waveform-svg" viewBox="0 0 560 120" preserveAspectRatio="none">
+        <text x="280" y="65" text-anchor="middle" fill="rgba(253,253,253,0.3)" font-size="13" font-family="system-ui">
+          Load a waveform file to begin
+        </text>
+      </svg>
+    </div>
+
+    <div class="contour-controls" id="contour-controls">
+      <div class="section-title" style="margin-bottom:10px">Contour settings</div>
+
+      <div class="slider-row">
+        <label>Layers</label>
+        <input type="range" id="s-layers" min="4" max="40" step="1" value="20" oninput="updateSlider('s-layers','v-layers',this.value);rerender()">
+        <span class="slider-val" id="v-layers">20</span>
+      </div>
+      <div class="slider-row">
+        <label>Layer falloff</label>
+        <input type="range" id="s-falloff" min="0.50" max="0.99" step="0.01" value="0.88" oninput="updateSlider('s-falloff','v-falloff',this.value);rerender()">
+        <span class="slider-val" id="v-falloff">0.88</span>
+      </div>
+      <div class="slider-row">
+        <label>Opacity falloff</label>
+        <input type="range" id="s-opacity" min="0.02" max="0.20" step="0.01" value="0.06" oninput="updateSlider('s-opacity','v-opacity',this.value);rerender()">
+        <span class="slider-val" id="v-opacity">0.06</span>
+      </div>
+      <div class="slider-row">
+        <label>Stroke width</label>
+        <input type="range" id="s-stroke" min="0.2" max="2.0" step="0.1" value="0.6" oninput="updateSlider('s-stroke','v-stroke',this.value);rerender()">
+        <span class="slider-val" id="v-stroke">0.6</span>
+      </div>
+      <div class="slider-row">
+        <label>Height scale</label>
+        <input type="range" id="s-height" min="0.3" max="1.0" step="0.01" value="0.85" oninput="updateSlider('s-height','v-height',this.value);rerender()">
+        <span class="slider-val" id="v-height">0.85</span>
+      </div>
+      <div class="slider-row">
+        <label>Curve tension</label>
+        <input type="range" id="s-tension" min="0" max="1" step="0.05" value="0.3" oninput="updateSlider('s-tension','v-tension',this.value);rerender()">
+        <span class="slider-val" id="v-tension">0.3</span>
+      </div>
+    </div>
+
+    <div class="controls">
+      <button id="play-btn" onclick="togglePlay()" disabled>▶ Play</button>
+      <span class="time-display" id="time-display">0:00 / 0:00</span>
+    </div>
+
+    <div class="info" id="info-panel" style="display:none">
+      Track ID: <span id="info-id">—</span> &nbsp;|&nbsp;
+      Duration: <span id="info-dur">—</span>s &nbsp;|&nbsp;
+      Channels: <span id="info-ch">—</span> &nbsp;|&nbsp;
+      Samples: <span id="info-pts">—</span> &nbsp;|&nbsp;
+      Style: <span id="info-style">raw</span>
+    </div>
+  </div>
+
+  <audio id="audio-player" style="display:none"></audio>
+
+  <script>
+    let waveData = null;
+    let currentStyle = 'raw';
+    const audio = document.getElementById('audio-player');
+
+    function updateSlider(sid, vid, val) {
+      document.getElementById(vid).textContent = val;
+    }
+    function getVal(id) { return parseFloat(document.getElementById(id).value); }
+    function rerender() { renderWaveform(audio.duration ? audio.currentTime / audio.duration : 0); }
+
+    async function loadFromUrl() {
+      const url = document.getElementById('peaks-url').value.trim();
+      if (!url) return;
+      document.getElementById('load-error').textContent = '';
+      try {
+        const res = await fetch(url);
+        if (!res.ok) throw new Error(`Server returned ${res.status}`);
+        const data = await res.json();
+        if (data.audio_url) { audio.src = data.audio_url; }
+        setWaveData(data);
+      } catch (e) {
+        document.getElementById('load-error').textContent = `Error: ${e.message}`;
+      }
+    }
+
+    function loadFromFile(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        try { setWaveData(JSON.parse(ev.target.result)); }
+        catch { document.getElementById('load-error').textContent = 'Invalid JSON'; }
+      };
+      reader.readAsText(file);
+    }
+
+    function setWaveData(data) {
+      waveData = data;
+      renderWaveform();
+      document.getElementById('play-btn').disabled = false;
+      document.getElementById('info-panel').style.display = 'block';
+      const ch = data.samples || data.peaks;
+      document.getElementById('info-id').textContent = data.track_id;
+      document.getElementById('info-dur').textContent = data.duration;
+      document.getElementById('info-ch').textContent = ch.length;
+      document.getElementById('info-pts').textContent = ch[0].length;
+    }
+
+    // ── Catmull-Rom spline ──────────────────────────────────────────────────
+    function catmullRom(points, tension) {
+      if (points.length < 2) return '';
+      let d = `M ${points[0].x} ${points[0].y}`;
+      for (let i = 0; i < points.length - 1; i++) {
+        const p0 = points[Math.max(0, i - 1)];
+        const p1 = points[i];
+        const p2 = points[i + 1];
+        const p3 = points[Math.min(points.length - 1, i + 2)];
+        const cp1x = p1.x + (p2.x - p0.x) * tension / 2;
+        const cp1y = p1.y + (p2.y - p0.y) * tension / 2;
+        const cp2x = p2.x - (p3.x - p1.x) * tension / 2;
+        const cp2y = p2.y - (p3.y - p1.y) * tension / 2;
+        d += ` C ${cp1x} ${cp1y}, ${cp2x} ${cp2y}, ${p2.x} ${p2.y}`;
+      }
+      return d;
+    }
+
+    // ── Render ──────────────────────────────────────────────────────────────
+    function renderWaveform(progress = 0) {
+      if (!waveData) return;
+      const svg = document.getElementById('waveform-svg');
+      svg.innerHTML = '';
+
+      const ch = waveData.samples || waveData.peaks;
+      const ch1 = ch[0];
+      const ch2 = ch[1] || ch[0];
+
+      const W = 560, H = 120, cx = H / 2;
+
+      if (currentStyle === 'raw') renderRaw(svg, ch1, ch2, W, H, cx, progress);
+      else if (currentStyle === 'contour') renderContour(svg, ch1, ch2, W, H, cx, progress);
+      else if (currentStyle === 'bars') renderBars(svg, ch1, ch2, W, H, cx, progress);
+    }
+
+    // ── Raw oscillating waveform ────────────────────────────────────────────
+    function renderRaw(svg, ch1, ch2, W, H, cx, progress) {
+      const n = ch1.length;
+      const progressX = progress * W;
+      const heightScale = 0.85;
+
+      const pts1 = ch1.map((v, i) => ({ x: (i / (n - 1)) * W, y: cx - v * cx * heightScale }));
+      const pts2 = ch2.map((v, i) => ({ x: (i / (n - 1)) * W, y: cx - v * cx * heightScale }));
+
+      const path1 = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+      path1.setAttribute('d', catmullRom(pts1, 0.3));
+      path1.setAttribute('fill', 'none');
+      path1.setAttribute('stroke', 'rgba(255,255,255,0.5)');
+      path1.setAttribute('stroke-width', '0.8');
+      svg.appendChild(path1);
+
+      const path2 = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+      path2.setAttribute('d', catmullRom(pts2, 0.3));
+      path2.setAttribute('fill', 'none');
+      path2.setAttribute('stroke', 'rgba(255,255,255,0.3)');
+      path2.setAttribute('stroke-width', '0.8');
+      svg.appendChild(path2);
+
+      // Centre line
+      const cl = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+      cl.setAttribute('x1', 0); cl.setAttribute('y1', cx);
+      cl.setAttribute('x2', W); cl.setAttribute('y2', cx);
+      cl.setAttribute('stroke', 'rgba(255,255,255,0.08)');
+      cl.setAttribute('stroke-width', '0.5');
+      svg.appendChild(cl);
+
+      // Played overlay
+      if (progress > 0) {
+        const clipId = 'rc';
+        const defs = document.createElementNS('http://www.w3.org/2000/svg', 'defs');
+        const clip = document.createElementNS('http://www.w3.org/2000/svg', 'clipPath');
+        clip.setAttribute('id', clipId);
+        const rect = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+        rect.setAttribute('x', 0); rect.setAttribute('y', 0);
+        rect.setAttribute('width', progressX); rect.setAttribute('height', H);
+        clip.appendChild(rect); defs.appendChild(clip);
+        svg.insertBefore(defs, svg.firstChild);
+
+        [pts1, pts2].forEach((pts, i) => {
+          const p = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+          p.setAttribute('d', catmullRom(pts, 0.3));
+          p.setAttribute('fill', 'none');
+          p.setAttribute('stroke', `rgba(183,156,233,${i === 0 ? 0.9 : 0.6})`);
+          p.setAttribute('stroke-width', '0.8');
+          p.setAttribute('clip-path', `url(#${clipId})`);
+          svg.appendChild(p);
+        });
+      }
+    }
+
+    // ── Contour ─────────────────────────────────────────────────────────────
+    function renderContour(svg, ch1, ch2, W, H, cx, progress) {
+      const n = ch1.length;
+      const numLayers = Math.round(getVal('s-layers'));
+      const falloff    = getVal('s-falloff');
+      const opacityDec = getVal('s-opacity');
+      const strokeW    = getVal('s-stroke');
+      const heightSc   = getVal('s-height');
+      const tension    = getVal('s-tension');
+      const progressX  = progress * W;
+
+      const signal = ch1.map((v, i) => (v + (ch2[i] || v)) / 2);
+
+      const defs = document.createElementNS('http://www.w3.org/2000/svg', 'defs');
+
+      const clipPlayed = document.createElementNS('http://www.w3.org/2000/svg', 'clipPath');
+      clipPlayed.setAttribute('id', 'clip-played');
+      const rectPlayed = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+      rectPlayed.setAttribute('x', 0); rectPlayed.setAttribute('y', 0);
+      rectPlayed.setAttribute('width', progressX); rectPlayed.setAttribute('height', H);
+      clipPlayed.appendChild(rectPlayed);
+
+      const clipUnplayed = document.createElementNS('http://www.w3.org/2000/svg', 'clipPath');
+      clipUnplayed.setAttribute('id', 'clip-unplayed');
+      const rectUnplayed = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+      rectUnplayed.setAttribute('x', progressX); rectUnplayed.setAttribute('y', 0);
+      rectUnplayed.setAttribute('width', W - progressX); rectUnplayed.setAttribute('height', H);
+      clipUnplayed.appendChild(rectUnplayed);
+
+      defs.appendChild(clipPlayed);
+      defs.appendChild(clipUnplayed);
+      svg.appendChild(defs);
+
+      for (let layer = 0; layer < numLayers; layer++) {
+        const scale   = Math.pow(falloff, layer);
+        const opacity = Math.max(0.02, 1 - layer * opacityDec);
+        const sw      = Math.max(0.15, strokeW - layer * 0.03);
+
+        const pts = signal.map((v, i) => ({
+          x: (i / (n - 1)) * W,
+          y: cx - v * cx * heightSc * scale,
+        }));
+
+        const d = catmullRom(pts, tension);
+
+        // Unplayed — dimmed white
+        const pathUnplayed = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+        pathUnplayed.setAttribute('d', d);
+        pathUnplayed.setAttribute('fill', 'none');
+        pathUnplayed.setAttribute('stroke', `rgba(255,255,255,${(opacity * 0.4).toFixed(3)})`);
+        pathUnplayed.setAttribute('stroke-width', sw);
+        pathUnplayed.setAttribute('clip-path', 'url(#clip-unplayed)');
+        svg.appendChild(pathUnplayed);
+
+        // Played — bright white
+        const pathPlayed = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+        pathPlayed.setAttribute('d', d);
+        pathPlayed.setAttribute('fill', 'none');
+        pathPlayed.setAttribute('stroke', `rgba(255,255,255,${opacity.toFixed(3)})`);
+        pathPlayed.setAttribute('stroke-width', sw);
+        pathPlayed.setAttribute('clip-path', 'url(#clip-played)');
+        svg.appendChild(pathPlayed);
+      }
+
+      // Centre line
+      const cl = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+      cl.setAttribute('x1', 0); cl.setAttribute('y1', cx);
+      cl.setAttribute('x2', W); cl.setAttribute('y2', cx);
+      cl.setAttribute('stroke', 'rgba(255,255,255,0)');
+      cl.setAttribute('stroke-width', '0.5');
+      svg.appendChild(cl);
+    }
+
+    // ── Bars ─────────────────────────────────────────────────────────────────
+    function renderBars(svg, ch1, ch2, W, H, cx, progress) {
+      const n = ch1.length;
+      const progressX = progress * W;
+      ch1.forEach((v, i) => {
+        const x = (i / n) * W;
+        const amp = Math.abs(v);
+        const barH = amp * cx * 0.9;
+        const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+        line.setAttribute('x1', x); line.setAttribute('y1', cx - barH);
+        line.setAttribute('x2', x); line.setAttribute('y2', cx + barH);
+        line.setAttribute('stroke', x < progressX ? 'rgba(255,255,255,0.9)' : 'rgba(255,255,255,0.35)');
+        line.setAttribute('stroke-width', '1');
+        svg.appendChild(line);
+      });
+    }
+
+    // ── Playback ─────────────────────────────────────────────────────────────
+    function togglePlay() {
+      if (!waveData) return;
+      if (audio.paused) {
+        audio.play().catch(() => {});
+        document.getElementById('play-btn').textContent = '⏸ Pause';
+      } else {
+        audio.pause();
+        document.getElementById('play-btn').textContent = '▶ Play';
+      }
+    }
+
+    audio.addEventListener('timeupdate', () => {
+      const p = audio.duration ? audio.currentTime / audio.duration : 0;
+      renderWaveform(p);
+      document.getElementById('time-display').textContent =
+        `${fmt(audio.currentTime)} / ${fmt(audio.duration || 0)}`;
+    });
+
+    audio.addEventListener('ended', () => {
+      document.getElementById('play-btn').textContent = '▶ Play';
+      renderWaveform(0);
+    });
+
+    document.getElementById('waveform-svg').addEventListener('click', (e) => {
+      if (!waveData || !audio.duration) return;
+      const rect = e.currentTarget.getBoundingClientRect();
+      audio.currentTime = ((e.clientX - rect.left) / rect.width) * audio.duration;
+    });
+
+    function fmt(s) {
+      if (!s || isNaN(s)) return '0:00';
+      return `${Math.floor(s/60)}:${Math.floor(s%60).toString().padStart(2,'0')}`;
+    }
+
+
+    function quickLoad(trackId) {
+      const base = document.getElementById('peaks-url').value.split('/api/peaks')[0] || 'http://192.168.68.108:5000';
+      document.getElementById('peaks-url').value = base + '/api/peaks/' + trackId;
+      loadFromUrl();
+    }
+    function setStyle(style, btn) {
+      currentStyle = style;
+      document.querySelectorAll('.style-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('info-style').textContent = style;
+      document.getElementById('contour-controls').classList.toggle('visible', style === 'contour');
+      rerender();
+    }
+  </script>
+</body>
+</html>

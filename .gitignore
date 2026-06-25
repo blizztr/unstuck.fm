@@ -1,0 +1,46 @@
+# Python virtual environments
+venv/
+.venv/
+
+# Python cache
+__pycache__/
+backend/__pycache__/
+*.pyc
+
+# Frontend dependencies/build
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+
+# Env files
+.env
+.env.*
+
+# Audio cache — 1.5GB source files, not needed for deployment 
+data/audio_cache_full/
+
+# Feature files — commit .npy files and norm JSONs
+data/features/*
+!data/features/global_norm.json
+!data/features/global_rhythm_norm.json
+!data/features/global_energy_norm.json
+!data/features/*/
+!data/features/*/mfcc_mean.npy
+!data/features/*/mfcc_delta_mean.npy
+!data/features/*/rhythm_vector.npy
+!data/features/*/energy_vector.npy
+
+# Keep only the final waveform test file
+scripts/waveform/*
+!scripts/waveform/test_waveform.html
+
+# Local utility files
+repo_tree.txt
+
+# Dead code
+frontend/src/components/Header/
+
+# OS junk
+.DS_Store
+Thumbs.db
+

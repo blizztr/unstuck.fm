@@ -1,0 +1,234 @@
+/* -------------------------------------------
+   FONT IMPORT
+-------------------------------------------- */
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap");
+
+
+
+:root {
+  --sidebar-width: 140px;
+}
+
+/* -------------------------------------------
+   GLOBAL RESET
+-------------------------------------------- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* -------------------------------------------
+   PAGE BASE
+-------------------------------------------- */
+html,
+body,
+#root {
+  width: 100%;
+  min-height: 100%;
+}
+
+body {
+  background-color: #313131;
+  color: #fdfdfd;
+  font-family: "Inter", sans-serif;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+/* -------------------------------------------
+   ROOT APP CONTAINER
+-------------------------------------------- */
+.app-root {
+  width: 100vw;
+  min-height: 100vh;
+  background-color: #313131;
+  color: #fdfdfd;
+  overflow: hidden;
+}
+
+/* -------------------------------------------
+   APPLICATION SHELL
+-------------------------------------------- */
+.app-shell {
+  position: relative;
+  width: 100vw;
+  min-height: 100vh;
+}
+
+/* -------------------------------------------
+   TOP LOGO
+-------------------------------------------- */
+.app-top-logo {
+  position: absolute;
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 5;
+}
+
+.app-logo {
+  width: 112px;
+  height: auto;
+  object-fit: contain;
+}
+
+/* -------------------------------------------
+   LEFT SIDEBAR — desktop default
+-------------------------------------------- */
+.app-sidebar {
+  position: absolute;
+  top: 170px;
+  left: 42px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 18px;
+  z-index: 5;
+}
+
+.sidebar-tab {
+  background: transparent;
+  border: none;
+  color: #fdfdfd;
+  font-family: "Inter", sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1;
+  padding: 8px 10px;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.sidebar-tab.active {
+  background: #ffffff;
+  color: #313131;
+}
+
+/* -------------------------------------------
+   MAIN CONTENT AREA
+-------------------------------------------- */
+.app-main-content {
+  width: 100%;
+  min-height: 100vh;
+  padding: 110px 24px 32px 140px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+/* -------------------------------------------
+   PLACEHOLDER PANELS
+-------------------------------------------- */
+.tab-placeholder {
+  width: 100%;
+  max-width: 900px;
+  padding: 40px 20px;
+  font-family: "Inter", sans-serif;
+}
+
+.tab-placeholder h2 {
+  font-size: 24px;
+  font-weight: 700;
+  margin-bottom: 16px;
+}
+
+.tab-placeholder p {
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.6;
+  margin-bottom: 14px;
+}
+
+.tab-placeholder ul {
+  margin-top: 14px;
+  padding-left: 20px;
+}
+
+.tab-placeholder li {
+  margin-bottom: 10px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+/* -------------------------------------------
+   UTILITY
+-------------------------------------------- */
+.glow {
+  filter: drop-shadow(0 0 6px #ffffffaa);
+}
+
+/* -------------------------------------------
+   MOBILE — bottom navigation bar
+   Only applies at 768px and below.
+   Everything above this line is desktop —
+   completely unchanged.
+-------------------------------------------- */
+@media (max-width: 1100px) {
+
+  /* Reposition sidebar from left column to fixed bottom bar */
+  .app-sidebar {
+    position: fixed;
+    top: auto;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: auto;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-around;
+    gap: 0;
+    background-color: #313131;
+    border-top: 0.5px solid rgba(253, 253, 253, 0.2);
+    padding: 10px 0 14px 0;
+    z-index: 100;
+  }
+
+  /* Each tab spreads evenly across the bar */
+  .sidebar-tab {
+    flex: 1;
+    text-align: center;
+    padding: 6px 0;
+    border-radius: 0;
+  }
+
+  /* Active tab — white text only, no background block */
+  .sidebar-tab.active {
+    background: transparent;
+    color: #fdfdfd;
+  }
+
+  /* Inactive tabs — dimmed */
+  .sidebar-tab:not(.active) {
+    color: rgba(253, 253, 253, 0.4);
+  }
+
+  /* Push content up so it clears the bottom bar (~58px tall) */
+  .app-main-content {
+    padding-bottom: 80px;
+    padding-top: 32px;
+    padding-left: 24px;
+    padding-right: 24px;
+    align-items: flex-start;
+  }
+
+  /* Hide the top logo on mobile — reclaims vertical space */
+  .app-top-logo {
+    position: static;
+    transform: none;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    padding: 12px 0 8px;
+  }
+
+  .app-logo {
+    width: 72px;
+  }
+
+}

@@ -1,0 +1,5 @@
+dataset_snapshot=unstuck_dataset_snapshot_2026-03-04.csv
+n_tracks_used=207
+mfcc_dim=20
+zscore_mean_first5=-0.0000,0.0000,0.0000,0.0000,-0.0000
+zscore_std_first5=1.0000,1.0000,1.0000,1.0000,1.0000

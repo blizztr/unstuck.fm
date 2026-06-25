@@ -1,0 +1,5 @@
+dataset_snapshot=unstuck_dataset_snapshot_2026-03-04.csv
+n_tracks_used=207
+energy_dim=5
+zscore_mean_all=0.0000,-0.0000,-0.0000,0.0000,0.0000
+zscore_std_all=1.0000,1.0000,1.0000,1.0000,1.0000
