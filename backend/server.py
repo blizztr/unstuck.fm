@@ -278,6 +278,10 @@ def test_waveform():
     project_root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     return send_file(os.path.join(project_root, "scripts", "waveform", "test_waveform.html"))
 
+@app.get("/api/health")
+def health():
+    """Lightweight health check endpoint for uptime monitoring."""
+    return jsonify({"status": "ok"}), 200
 
 if __name__ == "__main__":
     # For local laptop testing:
